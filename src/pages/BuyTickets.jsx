@@ -9,6 +9,9 @@ import { captureUTMData } from '../utils/utm';
 
 const event = matches.kolkata;
 
+const N8N_WEBHOOK_URL =
+  'https://n8n.barcaacademy.tech/webhook/ff858538-9616-4911-8bbb-42dd63d69671';
+
 const inputClass =
   'w-full px-4 py-3 text-base border border-brand-gray-light bg-white text-brand-black focus:border-brand-red focus:ring-1 focus:ring-brand-red outline-none transition-colors rounded-none';
 
@@ -38,13 +41,11 @@ function InterestForm({ event, utmData }) {
   |--------------------------------------------------------------------------
   */
 
-const handleSubmit = async (e) => {
-  e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
 
-  setError('');
-  setLoading(true);
-
-  try {
     const payload = {
       name: form.name.trim(),
       email: form.email.trim(),
@@ -52,7 +53,7 @@ const handleSubmit = async (e) => {
       tickets: form.tickets,
       message: form.message.trim(),
       city: event.city,
-
+      event: event.title,
       utm_source: utmData.utm_source || '',
       utm_medium: utmData.utm_medium || '',
       utm_campaign: utmData.utm_campaign || '',
@@ -60,48 +61,20 @@ const handleSubmit = async (e) => {
       utm_term: utmData.utm_term || '',
     };
 
-    const response = await axios.post(
-      'https://barca-backend.onrender.com/sportsaj/',
-      payload,
-      {
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        timeout: 15000,
+    try {
+      if (N8N_WEBHOOK_URL) {
+        await axios.post(N8N_WEBHOOK_URL, payload, {
+          headers: { 'Content-Type': 'application/json' },
+          timeout: 15000,
+        });
       }
-    );
-
-    if (!response.data?.success) {
-      throw new Error(
-        response.data?.message ||
-        'Something went wrong. Please try again.'
-      );
+      setSubmitted(true);
+    } catch (err) {
+      setError('Could not submit your interest. Please try again.');
+    } finally {
+      setLoading(false);
     }
-
-    setSubmitted(true);
-
-  } catch (error) {
-    console.error('Ticket interest submission error:', error);
-
-    let errorMessage =
-      'Could not submit your interest. Please try again.';
-
-    if (error.response?.data?.message) {
-      errorMessage = error.response.data.message;
-    } else if (error.code === 'ECONNABORTED') {
-      errorMessage =
-        'The request took too long. Please try again.';
-    } else if (!error.response) {
-      errorMessage =
-        'Unable to connect to the server. Please try again.';
-    }
-
-    setError(errorMessage);
-
-  } finally {
-    setLoading(false);
-  }
-};
+  };
 
 
   /*

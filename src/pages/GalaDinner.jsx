@@ -167,7 +167,7 @@ function InterestForm() {
     name: '',
     email: '',
     phone: '',
-    city: '',
+    city: 'Kolkata',
     seats: '1',
     message: '',
   });
@@ -271,12 +271,8 @@ function InterestForm() {
             required
             value={form.city}
             onChange={(e) => setForm({ ...form, city: e.target.value })}
-            className={`${fieldClass} ${form.city ? 'text-brand-black' : 'text-[#999]'}`}
+            className={fieldClass}
           >
-            <option value="" disabled>
-              Select city
-            </option>
-            <option value="Ahmedabad">Ahmedabad</option>
             <option value="Kolkata">Kolkata</option>
           </select>
         </label>
@@ -470,7 +466,6 @@ export default function GalaDinner() {
               On the eve of each match, the El Clasico Legends India Tour opens its doors to an unforgettable experience. The Gala Dinner is an intimate evening with the Barça Legends and Real Madrid Leyendas squads. Share the room with Luís Figo, Carles Puyol, Jordi Alba, Iker Casillas and more of the icons who defined football’s greatest rivalry, before they take the field. Expect fine dining, close encounters and moments to savour for a lifetime. Every Gala Dinner ticket includes premium hospitality at the match the next day, so your night with the legends carries straight through to matchday.
             </p>
             <div className="mt-6 sm:mt-8 space-y-2.5 font-garamond font-semibold text-sm sm:text-base leading-[1.4] text-brand-red">
-              <p>Ahmedabad · 21 November 2026 · 7:30 PM</p>
               <p>Kolkata · 24 November 2026 · 7:30 PM</p>
             </div>
           </Reveal>
@@ -570,10 +565,10 @@ export default function GalaDinner() {
                     EL CLASICO LEGENDS INDIA TOUR 2026
                   </p>
                   <p className="mt-1 font-garamond text-sm leading-none text-brand-gray">
-                    Ahmedabad & Kolkata
+                    Kolkata
                   </p>
                   <p className="mt-1 font-garamond text-xs leading-none text-brand-red">
-                    21 & 24 November, 2026 · 7:30PM
+                    24 November, 2026 · 7:30PM
                   </p>
                 </div>
               </div>

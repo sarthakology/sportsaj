@@ -556,20 +556,14 @@ export const seoCopy = {
   ticketsDescription: `Register your interest for ${brandNameYear()} tickets — Kolkata El Clasico.`,
   galaDinnerTitle: 'El Clasico Legends Gala Dinner',
   galaDinnerDescription:
-    'Meet Barça Legends and Real Madrid Leyendas at the El Clasico Gala Dinner in Ahmedabad (21 Nov) and Kolkata (24 Nov 2026), with match hospitality the next day.',
+    'Meet Barça Legends and Real Madrid Leyendas at the El Clasico Gala Dinner in Kolkata on 24 November 2026, with match hospitality the next day.',
   galaDinnerKeywords:
-    'El Clasico Gala Dinner, El Clasico Legends Gala Dinner India, Gala Dinner Ahmedabad 21 November 2026, Gala Dinner Kolkata 24 November 2026, Barça Legends, Barca Legends, Real Madrid Leyendas, Luis Figo, Carles Puyol, Jordi Alba, Iker Casillas, El Clasico India Tour 2026, Sports AJ',
+    'El Clasico Gala Dinner, El Clasico Legends Gala Dinner India, Gala Dinner Kolkata 24 November 2026, Barça Legends, Barca Legends, Real Madrid Leyendas, Luis Figo, Carles Puyol, Jordi Alba, Iker Casillas, El Clasico India Tour 2026, Sports AJ',
   privacyDescription: `Privacy Policy for ${site.legalName} and ${brandNameYear()}.`,
   termsDescription: `Terms and Conditions for ${site.legalName} and ${brandNameYear()}.`,
 };
 
 export const galaDinners = [
-  {
-    name: 'El Clasico Legends Gala Dinner — Ahmedabad',
-    city: 'Ahmedabad',
-    addressRegion: 'Gujarat',
-    startDateISO: '2026-11-21T19:30:00+05:30',
-  },
   {
     name: 'El Clasico Legends Gala Dinner — Kolkata',
     city: 'Kolkata',
