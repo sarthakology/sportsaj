@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
-import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
-import { newsItems, site, seoCopy } from '../content';
+import PressCarousel from '../components/PressCarousel';
+import { newsItems, pressCarousel, seoCopy } from '../content';
 
 function StoryLink({ item, className, children }) {
   if (item.url) {
@@ -22,7 +22,6 @@ function StoryLink({ item, className, children }) {
 
 export default function InTheNews() {
   const featured = newsItems[0];
-  const more = newsItems.slice(1);
 
   return (
     <>
@@ -33,40 +32,14 @@ export default function InTheNews() {
         image={featured.image}
         imageAlt={featured.imageAlt || featured.title}
       />
-      <PageHeader
-        label={site.brand}
-        title="Press & Coverage"
-        breadcrumb="Press & Coverage"
-      />
+      <h1 className="sr-only">Press & Coverage</h1>
+      <div className="mt-14 sm:mt-16 lg:mt-20">
+        <PressCarousel slides={pressCarousel.slides} />
+      </div>
       <section className="section-py bg-white">
         <div className="page-container">
-          <Reveal>
-            <StoryLink item={featured} className="group block">
-              {featured.image ? (
-                <div className="overflow-hidden border border-brand-gray-light bg-white">
-                  <img
-                    src={featured.image}
-                    alt={featured.imageAlt || `${featured.source} — ${featured.title}`}
-                    className="w-full group-hover:scale-[1.01] transition-transform duration-500"
-                  />
-                </div>
-              ) : null}
-              <div className="mt-6 sm:mt-8 max-w-4xl">
-                <p className="section-label mb-3">{featured.source}</p>
-                <p className="text-brand-gray text-xs mb-4">{featured.date}</p>
-                <h2 className="font-sans font-light text-brand-black uppercase tracking-[0.12em] text-3xl sm:text-4xl lg:text-5xl mb-5 leading-tight group-hover:text-brand-red transition-colors">
-                  {featured.title}
-                </h2>
-                <p className="prose-copy text-lg sm:text-xl mb-6">{featured.excerpt}</p>
-                <p className="text-brand-red font-porsche tracking-porsche uppercase text-[10px] sm:text-xs">
-                  {featured.cta || 'Read story →'}
-                </p>
-              </div>
-            </StoryLink>
-          </Reveal>
-
-          <div className="mt-12 sm:mt-16 border-t border-brand-gray-light">
-            {more.map((item, index) => (
+          <div className="border-t border-brand-gray-light">
+            {newsItems.map((item, index) => (
               <Reveal key={item.slug} delay={index * 80}>
                 <StoryLink
                   item={item}

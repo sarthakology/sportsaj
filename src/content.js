@@ -237,6 +237,35 @@ export const ministerAnnouncement = {
     'Dr. Indranil Khan with Abhishek Saklani and Jatin Ahluwalia holding a white Kolkata El Clasico jersey dated 25 November 2026',
 };
 
+export const pressCarousel = {
+  slides: [
+    {
+      heading: 'Dr. Indranil Khan',
+      subheading:
+        'Minister of State (Independent Charge), Youth Affairs and Sports, West Bengal',
+      image: '/assets/press/carousel-announcement-desktop.jpg',
+      imageMobile: '/assets/press/carousel-announcement-mobile.jpg',
+      imageAlt: ministerAnnouncement.imageAlt,
+    },
+    {
+      heading: 'Mr. Josep Maria Meseguer and Mr. Oriol Bonsmos',
+      subheading: 'Head Of Barca Legends',
+      image: '/assets/press/carousel-group-desktop.jpg',
+      imageMobile: '/assets/press/carousel-group-mobile.jpg',
+      imageAlt:
+        'Abhishek Saklani and Jatin Ahluwalia with Mr. Josep Maria Meseguer, Head of Barca Legends, and Oriol Bonsmos at Camp Nou',
+    },
+    {
+      heading: 'Mr. Josep Maria Meseguer',
+      subheading: 'Head Of Barca Legends',
+      image: '/assets/press/carousel-handshake-desktop.jpg',
+      imageMobile: '/assets/press/carousel-handshake-mobile.jpg',
+      imageAlt:
+        'Abhishek Saklani and Jatin Ahluwalia with Mr. Josep Maria Meseguer, Head of Barca Legends, beside the club crest',
+    },
+  ],
+};
+
 export const newsItems = [
   {
     slug: 'dr-indranil-khan-announcement',
@@ -249,6 +278,72 @@ export const newsItems = [
     image: ministerAnnouncement.image,
     imageAlt: ministerAnnouncement.imageAlt,
     cta: 'Watch announcement →',
+  },
+  {
+    slug: 'fcbarcelona-legends-india-ca',
+    url: 'https://www.fcbarcelona.cat/ca/noticies/4601467/els-barca-legends-tornen-a-lindia',
+    source: 'FC Barcelona',
+    date: 'October 30, 2026',
+    dateISO: '2026-10-30',
+    title: "Els Barca Legends tornen a l'India",
+    excerpt:
+      'FC Barcelona reports that Barca Legends will visit Kolkata on 25 November at 7.30 pm, their third trip to India after 2018 and 2025, with Carles Puyol confirmed.',
+    image: '/assets/press/fcbarcelona-legends-india.jpg',
+    imageAlt:
+      'Barca Legends and Real Madrid legends playing, from FC Barcelona’s announcement of the Kolkata fixture',
+  },
+  {
+    slug: 'fcbarcelona-legends-india-es',
+    url: 'https://www.fcbarcelona.es/es/noticias/4601467/los-barca-legends-vuelven-a-la-india',
+    source: 'FC Barcelona',
+    date: 'October 30, 2026',
+    dateISO: '2026-10-30',
+    title: 'Los Barca Legends vuelven a la India',
+    excerpt:
+      'FC Barcelona reports that Barca Legends will play in Kolkata on 25 November at 7.30 pm local time, with Carles Puyol in the squad and the rest of the names still to come.',
+    image: '/assets/press/fcbarcelona-legends-india.jpg',
+    imageAlt:
+      'Barca Legends and Real Madrid legends playing, from FC Barcelona’s announcement of the Kolkata fixture',
+  },
+  {
+    slug: 'fcbarcelona-legends-india-en',
+    url: 'https://www.fcbarcelona.com/en/news/4601467/barca-legends-back-to-india',
+    source: 'FC Barcelona',
+    date: 'October 30, 2026',
+    dateISO: '2026-10-30',
+    title: 'Barca Legends back to India',
+    excerpt:
+      'FC Barcelona reports that Barca Legends return to Kolkata on 25 November at 7.30 pm, a third visit to India after Mohun Bagan in 2018 and Mumbai in 2025.',
+    image: '/assets/press/fcbarcelona-legends-india.jpg',
+    imageAlt:
+      'Barca Legends and Real Madrid legends playing, from FC Barcelona’s announcement of the Kolkata fixture',
+  },
+  {
+    slug: 'instagram-barcalegends-india',
+    url: 'https://www.instagram.com/p/DfIBr1lOW0n/',
+    source: 'Instagram',
+    date: 'October 30, 2026',
+    dateISO: '2026-10-30',
+    title: "We're going to India: Barca Legends announce Kolkata",
+    excerpt:
+      'Barca Legends announced the Kolkata fixture on Instagram for 25 November at 7:30 pm, with the link in bio.',
+    image: '/assets/press/barcalegends-india-instagram.jpg',
+    imageAlt: 'A Barca Legends player in the blaugrana shirt during a match',
+    cta: 'Watch post →',
+  },
+  {
+    slug: 'instagram-barcalegends-india-story',
+    url: 'https://www.instagram.com/stories/barcalegends/4019472502177273230',
+    source: 'Instagram',
+    date: 'October 30, 2026',
+    dateISO: '2026-10-30',
+    title: 'Barca Legends share the Kolkata fixture on Instagram',
+    excerpt:
+      'The Barca Legends Instagram story on the Kolkata match on 25 November.',
+    image: '/assets/press/fcbarcelona-legends-india.jpg',
+    imageAlt:
+      'Barca Legends and Real Madrid legends playing, from the official India announcement',
+    cta: 'Watch story →',
   },
   {
     slug: 'news18-el-clasico-en',
@@ -331,6 +426,19 @@ export const newsItems = [
       'The Telegraph reports that Salt Lake Stadium will host Real Madrid and Barcelona legends on 25 November, after India’s friendlies against Brazil and Uruguay.',
   },
   {
+    slug: 'statesman-el-clasico',
+    url: 'https://www.thestatesman.com/sports/barcelona-real-madrid-legends-to-clash-in-kolkata-on-nov-25-1503650740.html',
+    source: 'The Statesman',
+    date: 'October 13, 2026',
+    dateISO: '2026-10-13',
+    title:
+      'Barcelona, Real Madrid legends to clash in Kolkata’s Salt Lake Stadium on Nov 25',
+    excerpt:
+      'The Statesman reports that West Bengal sports minister Dr. Indranil Khan announced a Barcelona vs Real Madrid legends match at Salt Lake Stadium on 25 November.',
+    image: '/assets/press/statesman-el-clasico.jpg',
+    imageAlt: 'Barcelona and Real Madrid players contesting the ball in an El Clasico',
+  },
+  {
     slug: 'pti-el-clasico',
     url: 'https://www.ptinews.com/story/sports/barcelona-real-madrid-legends-to-face-off-in-kolkata-on-november-25/4160714',
     source: 'PTI',
@@ -352,6 +460,19 @@ export const newsItems = [
     image: '/assets/press/toi-el-clasico.jpg',
     imageAlt:
       'Dr. Indranil Khan with Abhishek Saklani and Jatin Ahluwalia holding the Kolkata El Clasico jersey, as published by The Times of India',
+  },
+  {
+    slug: 'hyperloca-el-clasico',
+    url: 'https://hyperloca.com/kolkata/news/kolkata-to-host-el-clasico-football-exhibition-match-between-barcelona-and-real-madrid-leg',
+    source: 'Hyperloca',
+    date: 'October 15, 2026',
+    dateISO: '2026-10-15',
+    title:
+      'Kolkata to host El Clasico exhibition match between Barcelona and Real Madrid legends',
+    excerpt:
+      'Hyperloca reports that Salt Lake Stadium will host Barcelona and Real Madrid legends on 25 November, after India’s friendlies at the same venue.',
+    image: '/assets/press/hyperloca-el-clasico.jpg',
+    imageAlt: 'Salt Lake Stadium in Kolkata, listed as the venue for the El Clasico legends match',
   },
   {
     slug: 'dailyjagran-el-clasico',
@@ -392,6 +513,20 @@ export const newsItems = [
       'Dr. Indranil Khan with Abhishek Saklani and Jatin Ahluwalia holding the Kolkata El Clasico jersey dated 25 November 2026',
   },
   {
+    slug: 'webindia123-el-clasico',
+    url: 'https://news.webindia123.com/news/articles/sports/20261013/4510421.html',
+    source: 'Webindia123',
+    date: 'October 13, 2026',
+    dateISO: '2026-10-13',
+    title:
+      "Bengal sports minister announces El Clasico clash between Barcelona and Real Madrid legends",
+    excerpt:
+      'Webindia123 carries the ANI report that Dr. Indranil Khan announced a Barcelona vs Real Madrid legends match in Kolkata on 25 November at Salt Lake Stadium.',
+    image: '/assets/press/ani-el-clasico.jpg',
+    imageAlt:
+      'Dr. Indranil Khan with Abhishek Saklani and Jatin Ahluwalia holding the Kolkata El Clasico jersey dated 25 November 2026',
+  },
+  {
     slug: 'thenewsmill-el-clasico-kolkata',
     url: 'https://thenewsmill.com/2026/10/west-bengal-to-host-barcelona-vs-real-madrid-legends-match/',
     source: 'The News Mill',
@@ -413,6 +548,20 @@ export const newsItems = [
     title: 'Barcelona and Real Madrid legends to meet in Kolkata on 25 November',
     excerpt:
       'Anandabazar reports that the legends’ match between Barcelona and Real Madrid will take place in Kolkata on 25 November.',
+  },
+  {
+    slug: 'anandabazar-minister-announcement',
+    url: 'https://www.anandabazar.com/sports/football/west-bengal-sports-minister-indranil-khan-officially-announces-real-madrid-barcelona-legends-match-dgtl/cid/1719437',
+    source: 'Anandabazar',
+    date: 'October 13, 2026',
+    dateISO: '2026-10-13',
+    title:
+      'West Bengal sports minister officially announces Real Madrid vs Barcelona legends match',
+    excerpt:
+      'Anandabazar reports that Dr. Indranil Khan formally announced the legends’ match at Yuba Bharati on 25 November, with Luís Figo, Carles Puyol and Iker Casillas among names mentioned.',
+    image: '/assets/press/anandabazar-announcement.jpg',
+    imageAlt:
+      'Dr. Indranil Khan with Abhishek Saklani and Jatin Ahluwalia holding the Kolkata El Clasico jersey dated 25 November 2026',
   },
   {
     slug: 'news18-bangla-el-clasico',
