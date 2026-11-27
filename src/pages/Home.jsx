@@ -2,14 +2,15 @@ import { Link } from 'react-router-dom';
 import FootballPitch from '../components/FootballPitch';
 import EventIdentity from '../components/EventIdentity';
 import Reveal from '../components/Reveal';
+import PressCarousel from '../components/PressCarousel';
 import {
   matches,
   founders,
-  ministerAnnouncement,
   aboutCompany,
   brandNameYear,
   seoCopy,
   site,
+  homeHeroSlides,
 } from '../content';
 import SEO, { sportsEventSchema } from '../components/SEO';
 
@@ -41,41 +42,9 @@ export default function Home() {
           subEvent: [matches.kolkata].map(sportsEventSchema),
         }}
       />
-      <a
-        href={ministerAnnouncement.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group relative block bg-white pt-14 sm:pt-16 lg:pt-20 overflow-hidden"
-      >
-        <div className="overflow-hidden">
-          <img
-            src={ministerAnnouncement.image}
-            alt={ministerAnnouncement.imageAlt}
-            className="w-full max-h-[72vh] object-cover object-[center_28%] motion-safe:animate-ken-burns"
-          />
-        </div>
-        <div className="bg-brand-red text-white motion-safe:animate-slide-up">
-          <div className="page-container py-5 sm:py-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
-            <div>
-              <p className="font-porsche tracking-porsche uppercase text-[10px] sm:text-xs text-white/80">
-                Announced by
-              </p>
-              <p className="mt-1 font-sans font-medium uppercase tracking-[0.12em] text-2xl sm:text-4xl leading-tight">
-                {ministerAnnouncement.name}
-              </p>
-              <p className="mt-2 max-w-3xl text-sm sm:text-base text-white/90">
-                {ministerAnnouncement.role}
-              </p>
-              <p className="mt-1 text-sm sm:text-base text-white/90">
-                Kolkata El Clasico · 25 November 2026
-              </p>
-            </div>
-            <span className="font-porsche tracking-porsche uppercase text-[10px] sm:text-xs shrink-0 group-hover:translate-x-1 transition-transform">
-              Watch the announcement →
-            </span>
-          </div>
-        </div>
-      </a>
+      <div className="pt-14 sm:pt-16 lg:pt-20">
+        <PressCarousel slides={homeHeroSlides} />
+      </div>
       <section className="relative bg-white">
         <div className="px-4 sm:px-6 lg:px-10 pt-8 sm:pt-12 lg:pt-16 pb-8 sm:pb-10">
           <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)_minmax(0,1.1fr)] lg:items-center lg:gap-8">
@@ -87,7 +56,7 @@ export default function Home() {
                       EL CLASICO
                     </span>
                     <span className="mt-4 sm:mt-5 block font-sans font-medium text-brand-black uppercase tracking-[0.16em] sm:tracking-[0.2em] text-2xl sm:text-4xl md:text-5xl lg:text-6xl">
-                      India Tour 2026
+                      India Tour 2027
                     </span>
                   </span>
                 </h1>
@@ -124,13 +93,13 @@ export default function Home() {
         <div className="page-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
             <Reveal className="lg:col-span-5" from="left">
-              <p className="section-label mb-4 text-sm sm:text-base tracking-[0.2em]">India Tour 2026</p>
+              <p className="section-label mb-4 text-sm sm:text-base tracking-[0.2em]">India Tour 2027</p>
               <h2 className="font-sans font-light text-brand-black text-2xl sm:text-3xl lg:text-4xl leading-snug">
                 Welcome to the first ever El Clasico India Tour in Kolkata.
               </h2>
             </Reveal>
             <Reveal className="lg:col-span-7" from="right" delay={120}>
-              <p className="text-brand-black/80 font-medium text-base sm:text-lg leading-relaxed">Sports AJ is proud to present the first ever El Clasico Legends Tour 2026, bringing legendary footballers from FC Barcelona Legends and Real Madrid Leyendas together to celebrate the world’s most iconic football rivalry in India. Featuring celebrated former players who have represented the two clubs at the highest level, the landmark tour will give Indian fans a rare opportunity to witness footballing legends renew the historic El Clasico rivalry on Indian soil. This landmark India tour will feature a match in Kolkata on November 25, 2026 — one of the most ambitious exhibition football events India has ever hosted.</p>
+              <p className="text-brand-black/80 font-medium text-base sm:text-lg leading-relaxed">Sports AJ is proud to present the first ever El Clasico Legends Tour 2027, bringing legendary footballers from FC Barcelona Legends and Real Madrid Leyendas together to celebrate the world’s most iconic football rivalry in India. Featuring celebrated former players who have represented the two clubs at the highest level, the landmark tour will give Indian fans a rare opportunity to witness footballing legends renew the historic El Clasico rivalry on Indian soil. This landmark India tour will feature a match in Kolkata on April 18, 2027 — one of the most ambitious exhibition football events India has ever hosted.</p>
             </Reveal>
           </div>
         </div>

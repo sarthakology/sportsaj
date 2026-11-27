@@ -70,11 +70,9 @@ export default function MatchPage({ city }) {
 
             <Reveal className="space-y-6" from="right" delay={120}>
               <div className="card card-pad border-t-4 border-t-brand-red">
-                <img
-                  src={match.logo}
-                  alt={match.logoAlt || match.title}
-                  className="w-28 h-28 sm:w-32 sm:h-32 object-contain mx-auto mb-5"
-                />
+                <p className="font-porsche font-bold uppercase tracking-porsche text-brand-red text-3xl sm:text-4xl text-center mb-5">
+                  Sports AJ
+                </p>
                 <div className="space-y-3">
                   {[
                     { label: 'Match', value: match.title },

@@ -389,11 +389,9 @@ export default function BuyTickets() {
 
               <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-6 mb-6 sm:mb-8 pb-6 sm:pb-8 border-b border-brand-gray-light">
 
-                <img
-                  src={event.logo}
-                  alt={event.logoAlt || event.title}
-                  className="w-24 h-24 sm:w-28 sm:h-28 object-contain"
-                />
+                <p className="font-porsche font-bold uppercase tracking-porsche text-brand-red text-3xl sm:text-4xl">
+                  Sports AJ
+                </p>
 
                 <div className="text-center sm:text-left">
 

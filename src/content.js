@@ -40,15 +40,15 @@ export function eventName(event) {
 }
 
 export const site = {
-  year: '2026',
+  year: '2027',
   url: 'https://elclasicoindia.com',
   brand: 'Sports AJ',
   legalName: 'Sports AJ Ventures Private Limited',
-  logo: '/assets/el-clasico-logo.png',
-  ogImage: '/assets/el-clasico-logo.png',
-  logoAlt: 'El Clasico India Tour — Barça Legends vs Real Madrid Leyendas',
+  logo: '',
+  ogImage: '/assets/press/cm-suvendu-announcement.jpg',
+  logoAlt: 'Sports AJ',
   intro:
-    'Sports AJ Ventures Private Limited is the exclusive rights holder for this first ever El Classico India Tour 2026, pursuant to executed agreements with FC Barcelona and Real Madrid to organise the friendly exhibition match between FC Barcelona Legends vs Real Madrid Leyendas!',
+    'Sports AJ Ventures Private Limited is the exclusive rights holder for this first ever El Classico India Tour 2027, pursuant to executed agreements with FC Barcelona and Real Madrid to organise the friendly exhibition match between FC Barcelona Legends vs Real Madrid Leyendas!',
 };
 
 site.welcome = `Welcome to the first ever ${brandNameYear()}.`;
@@ -69,15 +69,15 @@ export const matches = {
     region: 'Kolkata',
     city: 'Kolkata',
     variant: 'kolkata',
-    date: 'Wednesday, 25 November 2026',
-    startDateISO: '2026-11-25',
+    date: 'Sunday, April 18, 2027',
+    startDateISO: '2027-04-18',
     venue: 'Salt Lake Stadium, Kolkata',
     venueName: 'Salt Lake Stadium',
     addressRegion: 'West Bengal',
     stadiumImage: '/assets/stadium-kolkata.jpg',
     stadiumImageAlt: 'Salt Lake Stadium in Kolkata, host venue for the Kolkata El Clasico',
-    logo: '/assets/el-clasico-logo.png',
-    logoAlt: 'El Clasico India Tour — Barça Legends vs Real Madrid Leyendas',
+    logo: '',
+    logoAlt: 'Sports AJ',
     path: '/kolkata',
     status: 'confirmed',
   },
@@ -140,7 +140,7 @@ export const story = {
   tour: {
     heading: 'El Clasico Legends India Tour',
     body:
-      'Sports AJ is proud to present the first ever El Clasico Legends Tour 2026, bringing legendary footballers from FC Barcelona Legends and Real Madrid Leyendas together to celebrate the world’s most iconic football rivalry in India. Featuring celebrated former players who have represented the two clubs at the highest level, the landmark tour will give Indian fans a rare opportunity to witness footballing legends renew the historic El Clasico rivalry on Indian soil. This landmark India tour will feature a match in Kolkata on November 25, 2026 — one of the most ambitious exhibition football events India has ever hosted.',
+      'Sports AJ is proud to present the first ever El Clasico Legends Tour 2027, bringing legendary footballers from FC Barcelona Legends and Real Madrid Leyendas together to celebrate the world’s most iconic football rivalry in India. Featuring celebrated former players who have represented the two clubs at the highest level, the landmark tour will give Indian fans a rare opportunity to witness footballing legends renew the historic El Clasico rivalry on Indian soil. This landmark India tour will feature a match in Kolkata on April 18, 2027 — one of the most ambitious exhibition football events India has ever hosted.',
   },
 };
 
@@ -220,7 +220,6 @@ export const founders = {
 export const navItems = [
   { label: 'Stars Lineup', path: '/stars-lineup' },
   { label: 'Our Journey', path: '/our-journey' },
-  { label: 'Gala Dinner', path: '/gala-dinner' },
   { label: 'Press & Coverage', path: '/in-the-news' },
 ];
 
@@ -266,7 +265,43 @@ export const pressCarousel = {
   ],
 };
 
+export const homeHeroSlides = [
+  {
+    kicker: 'Announced by',
+    heading: ministerAnnouncement.name,
+    subheading: ministerAnnouncement.role,
+    line: 'Kolkata El Clasico · April 18, 2027',
+    cta: 'Watch the announcement →',
+    url: ministerAnnouncement.url,
+    image: ministerAnnouncement.image,
+    imageAlt: ministerAnnouncement.imageAlt,
+  },
+  {
+    kicker: 'FC Barcelona',
+    heading: 'The match in Kolkata has been rescheduled',
+    subheading: 'The fixture will now be played on April 18, 2027.',
+    cta: 'Read story →',
+    url: 'https://www.fcbarcelona.com/en/news/4614553/the-match-in-kolkata-has-been-rescheduled',
+    image: '/assets/press/fcbarcelona-kolkata-rescheduled.jpg',
+    imageAlt:
+      'Barca Legends players on the pitch, from FC Barcelona’s announcement that the Kolkata match moves to April 18, 2027',
+  },
+];
+
 export const newsItems = [
+  {
+    slug: 'fcbarcelona-kolkata-rescheduled',
+    url: 'https://www.fcbarcelona.com/en/news/4614553/the-match-in-kolkata-has-been-rescheduled',
+    source: 'FC Barcelona',
+    date: 'November 25, 2026',
+    dateISO: '2026-11-25',
+    title: 'The match in Kolkata has been rescheduled',
+    excerpt:
+      'FC Barcelona reports that the Barca Legends match in Kolkata, originally due on 25 November, will now be played on April 18, 2027.',
+    image: '/assets/press/fcbarcelona-kolkata-rescheduled.jpg',
+    imageAlt:
+      'Barca Legends players on the pitch, from FC Barcelona’s announcement that the Kolkata match moves to April 18, 2027',
+  },
   {
     slug: 'dr-indranil-khan-announcement',
     url: ministerAnnouncement.url,
@@ -697,9 +732,9 @@ export const newsItems = [
 
 export const seoCopy = {
   homeTitle: brandNameUpperYear(),
-  homeDescription: `The first ever ${brandNameYear()}: FC Barcelona Legends vs Real Madrid Leyendas in Kolkata on 25 November 2026.`,
+  homeDescription: `The first ever ${brandNameYear()}: FC Barcelona Legends vs Real Madrid Leyendas in Kolkata on April 18, 2027.`,
   homeKeywords:
-    'El Clasico India Tour 2026, El Clasico India Tour, elclasicoindia.com, Kolkata El Clasico, Salt Lake Stadium, FC Barcelona Legends, Real Madrid Leyendas, Sports AJ, Barça Academy India',
+    'El Clasico India Tour 2027, El Clasico India Tour, elclasicoindia.com, Kolkata El Clasico, Salt Lake Stadium, FC Barcelona Legends, Real Madrid Leyendas, Sports AJ, Barca Academy India',
   journeyDescription: journey.lead,
   pressDescription: `Press and coverage of ${site.brand} and ${brandNameYear()}, including the Forbes India feature on founders Abhishek Saklani and Jatin Ahluwalia.`,
   ticketsDescription: `Register your interest for ${brandNameYear()} tickets — Kolkata El Clasico.`,

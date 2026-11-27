@@ -1,10 +1,10 @@
-import { brandWord, eventName } from '../content';
+import { brandWord, site } from '../content';
 
-const sizes = {
-  sm: 'w-20 h-20 sm:w-24 sm:h-24',
-  md: 'w-28 h-28 sm:w-36 sm:h-36',
-  lg: 'w-40 h-40 sm:w-52 sm:h-52 lg:w-64 lg:h-64 xl:w-72 xl:h-72',
-  xl: 'w-56 h-56 sm:w-[18rem] sm:h-[18rem] lg:w-[22.5rem] lg:h-[22.5rem] xl:w-[25rem] xl:h-[25rem] max-w-[70vw]',
+const textSizes = {
+  sm: 'text-xl sm:text-2xl',
+  md: 'text-2xl sm:text-3xl',
+  lg: 'text-4xl sm:text-5xl lg:text-6xl',
+  xl: 'text-5xl sm:text-6xl lg:text-7xl xl:text-8xl',
 };
 
 export default function EventIdentity({
@@ -16,8 +16,6 @@ export default function EventIdentity({
   cityPosition = 'top',
   hover = false,
 }) {
-  const name = eventName(event);
-
   return (
     <div className="flex flex-col items-center text-center">
       {showCity && cityPosition === 'top' && (
@@ -27,15 +25,15 @@ export default function EventIdentity({
       )}
 
       {showLogo && (
-        <div className={`relative ${showName || cityPosition === 'bottom' ? 'mb-6 sm:mb-8' : ''}`}>
-          <img
-            src={event.logo}
-            alt={event.logoAlt || name}
-            className={`relative ${sizes[size]} object-contain origin-center ${
-              hover ? 'pitch-crest' : ''
-            }`}
-          />
-        </div>
+        <p
+          className={`relative font-porsche font-bold uppercase tracking-porsche text-brand-red leading-none ${
+            textSizes[size]
+          } ${showName || cityPosition === 'bottom' ? 'mb-6 sm:mb-8' : ''} ${
+            hover ? 'pitch-crest' : ''
+          }`}
+        >
+          {site.brand}
+        </p>
       )}
 
       {showName && (

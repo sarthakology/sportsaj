@@ -18,79 +18,78 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+function Copy({ slide, className }) {
+  const inner = (
+    <>
+      {slide.kicker ? (
+        <p className="font-porsche tracking-porsche uppercase text-[10px] sm:text-xs text-white/80">
+          {slide.kicker}
+        </p>
+      ) : null}
+      <h2 className={`font-sans font-medium uppercase tracking-[0.12em] text-2xl sm:text-4xl leading-tight ${slide.kicker ? 'mt-1' : ''}`}>
+        {slide.heading}
+      </h2>
+      {slide.subheading ? (
+        <p className="mt-2 max-w-3xl text-sm sm:text-base text-white/90">{slide.subheading}</p>
+      ) : null}
+      {slide.heading2 ? (
+        <p className="mt-3 font-sans font-medium uppercase tracking-[0.12em] text-xl sm:text-3xl leading-tight">
+          {slide.heading2}
+        </p>
+      ) : null}
+      {slide.line ? (
+        <p className="mt-1 text-sm sm:text-base text-white/90">{slide.line}</p>
+      ) : null}
+      {slide.cta ? (
+        <p className="mt-3 font-porsche tracking-porsche uppercase text-[10px] sm:text-xs">
+          {slide.cta}
+        </p>
+      ) : null}
+    </>
+  );
+
+  if (slide.url) {
+    return (
+      <a
+        href={slide.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`block group ${className || ''}`}
+      >
+        {inner}
+      </a>
+    );
+  }
+
+  return <div className={className}>{inner}</div>;
+}
+
 export default function PressCarousel({ slides }) {
   const [index, setIndex] = useState(0);
-  const [phase, setPhase] = useState('color');
   const [paused, setPaused] = useState(false);
   const count = slides.length;
-  const busyRef = useRef(false);
-  const timersRef = useRef([]);
   const pointerRef = useRef(null);
   const indexRef = useRef(0);
 
   indexRef.current = index;
 
-  const clearTimers = useCallback(() => {
-    timersRef.current.forEach((id) => window.clearTimeout(id));
-    timersRef.current = [];
-  }, []);
-
-  const later = useCallback((fn, ms) => {
-    const id = window.setTimeout(fn, ms);
-    timersRef.current.push(id);
-    return id;
-  }, []);
-
   const go = useCallback(
     (next) => {
       const target = ((next % count) + count) % count;
-      if (count < 2 || target === indexRef.current || busyRef.current) return;
-
-      if (prefersReducedMotion()) {
-        setIndex(target);
-        setPhase('in');
-        return;
-      }
-
-      busyRef.current = true;
-      clearTimers();
-      setPhase('out');
-
-      later(() => {
-        setIndex(target);
-        setPhase('color');
-        later(() => {
-          setPhase('in');
-          busyRef.current = false;
-        }, 360);
-      }, 400);
+      if (count < 2 || target === indexRef.current) return;
+      setIndex(target);
     },
-    [count, clearTimers, later]
+    [count]
   );
 
   useEffect(() => {
-    if (prefersReducedMotion()) {
-      setPhase('in');
-      return undefined;
-    }
-
-    setPhase('color');
-    const id = window.setTimeout(() => setPhase('in'), 260);
-    return () => window.clearTimeout(id);
-  }, []);
-
-  useEffect(() => {
-    if (count < 2 || paused) return undefined;
-    if (prefersReducedMotion()) return undefined;
+    if (count < 2 || paused || prefersReducedMotion()) return undefined;
 
     const timer = window.setInterval(() => {
-      if (busyRef.current) return;
       go(indexRef.current + 1);
     }, 6500);
     return () => window.clearInterval(timer);
   }, [count, paused, go]);
-
-  useEffect(() => () => clearTimers(), [clearTimers]);
 
   const onPointerDown = (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
@@ -106,97 +105,90 @@ export default function PressCarousel({ slides }) {
   };
 
   const active = slides[index] || {};
-  const washClass =
-    phase === 'in' ? 'press-wash-in' : phase === 'out' ? 'press-wash-out' : 'press-wash-hidden';
-  const copyClass =
-    phase === 'in' ? 'press-copy-in' : phase === 'out' ? 'press-copy-out' : 'press-copy-hidden';
 
   return (
     <div
-      className="relative overflow-hidden bg-brand-black touch-pan-y"
+      className="bg-white"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onPointerDown={onPointerDown}
-      onPointerUp={onPointerUp}
-      onPointerCancel={() => {
-        pointerRef.current = null;
-      }}
     >
       <div
-        className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-        style={{ transform: `translateX(-${index * 100}%)` }}
+        className="relative overflow-hidden bg-brand-black touch-pan-y"
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        onPointerCancel={() => {
+          pointerRef.current = null;
+        }}
       >
-        {slides.map((slide) => (
-          <div key={slide.image} className="min-w-full w-full shrink-0 grow-0 basis-full">
-            <picture>
-              <source media="(min-width: 768px)" srcSet={slide.image} />
-              <img
-                src={slide.imageMobile || slide.image}
-                alt={slide.imageAlt}
-                draggable="false"
-                className="w-full aspect-[4/5] md:aspect-[16/8.55] md:max-h-[calc(100svh-4rem)] lg:max-h-[calc(100svh-5rem)] object-cover object-center select-none"
-              />
-            </picture>
-          </div>
-        ))}
-      </div>
+        <div
+          className="flex transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          style={{ transform: `translateX(-${index * 100}%)` }}
+        >
+          {slides.map((slide) => (
+            <div key={slide.image} className="min-w-full w-full shrink-0 grow-0 basis-full">
+              <picture>
+                <source media="(min-width: 768px)" srcSet={slide.image} />
+                <img
+                  src={slide.imageMobile || slide.image}
+                  alt={slide.imageAlt}
+                  draggable="false"
+                  className="w-full max-h-[72vh] aspect-[4/5] md:aspect-[16/9] object-cover object-center select-none"
+                />
+              </picture>
+            </div>
+          ))}
+        </div>
 
-      <div className={`press-wash ${washClass}`} />
-
-      <div
-        className={`pointer-events-none absolute bottom-0 left-0 z-[2] right-16 sm:right-28 p-5 sm:p-8 lg:p-10 ${copyClass}`}
-      >
-        <h2 className="font-sans font-semibold text-white uppercase tracking-[0.1em] text-2xl sm:text-4xl lg:text-5xl leading-[0.95] drop-shadow-[0_2px_16px_rgba(0,0,0,0.55)]">
-          {active.heading}
-        </h2>
-        <p className="mt-2 sm:mt-3 font-sans font-medium text-white/85 text-sm sm:text-lg leading-relaxed max-w-xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
-          {active.subheading}
-        </p>
-        {active.heading2 ? (
-          <p className="mt-3 sm:mt-4 font-sans font-semibold text-white uppercase tracking-[0.1em] text-xl sm:text-3xl lg:text-4xl leading-[0.95] drop-shadow-[0_2px_16px_rgba(0,0,0,0.55)]">
-            {active.heading2}
-          </p>
+        {count > 1 ? (
+          <>
+            <button
+              type="button"
+              onClick={() => go(index - 1)}
+              onPointerDown={(event) => event.stopPropagation()}
+              aria-label="Previous image"
+              className="absolute left-2 sm:left-4 top-1/2 z-[3] -translate-y-1/2 text-white/80 hover:text-white transition-colors"
+            >
+              <Arrow dir="prev" />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(index + 1)}
+              onPointerDown={(event) => event.stopPropagation()}
+              aria-label="Next image"
+              className="absolute right-2 sm:right-4 top-1/2 z-[3] -translate-y-1/2 text-white/80 hover:text-white transition-colors"
+            >
+              <Arrow dir="next" />
+            </button>
+          </>
         ) : null}
       </div>
 
-      {count > 1 ? (
-        <>
-          <button
-            type="button"
-            onClick={() => go(index - 1)}
-            onPointerDown={(event) => event.stopPropagation()}
-            aria-label="Previous image"
-            className="absolute left-2 sm:left-4 top-1/2 z-[3] -translate-y-1/2 text-white/80 hover:text-white transition-colors"
-          >
-            <Arrow dir="prev" />
-          </button>
-          <button
-            type="button"
-            onClick={() => go(index + 1)}
-            onPointerDown={(event) => event.stopPropagation()}
-            aria-label="Next image"
-            className="absolute right-2 sm:right-4 top-1/2 z-[3] -translate-y-1/2 text-white/80 hover:text-white transition-colors"
-          >
-            <Arrow dir="next" />
-          </button>
+      <div className="bg-brand-red text-white">
+        <div className="page-container py-5 sm:py-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+          <Copy
+            key={index}
+            slide={active}
+            className="motion-safe:animate-slide-up min-w-0"
+          />
 
-          <div className="absolute bottom-5 right-5 sm:bottom-8 sm:right-8 z-[3] flex gap-2">
-            {slides.map((slide, i) => (
-              <button
-                key={slide.image}
-                type="button"
-                onClick={() => go(i)}
-                onPointerDown={(event) => event.stopPropagation()}
-                aria-label={`Show image ${i + 1}`}
-                aria-current={i === index ? true : undefined}
-                className={`h-px transition-all ${
-                  i === index ? 'w-8 bg-brand-red' : 'w-4 bg-white/50 hover:bg-white'
-                }`}
-              />
-            ))}
-          </div>
-        </>
-      ) : null}
+          {count > 1 ? (
+            <div className="flex gap-2 shrink-0 pb-1">
+              {slides.map((slide, i) => (
+                <button
+                  key={slide.image}
+                  type="button"
+                  onClick={() => go(i)}
+                  aria-label={`Show image ${i + 1}`}
+                  aria-current={i === index ? true : undefined}
+                  className={`h-px transition-all ${
+                    i === index ? 'w-8 bg-white' : 'w-4 bg-white/40 hover:bg-white'
+                  }`}
+                />
+              ))}
+            </div>
+          ) : null}
+        </div>
+      </div>
     </div>
   );
 }

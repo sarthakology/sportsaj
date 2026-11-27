@@ -29,8 +29,7 @@ export default function Footer() {
 
       <div className="md:hidden px-8 pt-12 pb-10">
         <div className="flex flex-col items-center text-center">
-          <img src={site.logo} alt={site.logoAlt} className="h-24 w-auto" />
-          <p className="mt-5 font-garamond font-medium text-[32px] leading-none text-brand-red">
+          <p className="font-garamond font-medium text-[32px] leading-none text-brand-red">
             {site.brand}
           </p>
           <p className="mt-4 font-garamond text-base leading-[1.4] text-brand-black max-w-sm">
@@ -132,11 +131,6 @@ export default function Footer() {
       <div className="hidden md:block page-container py-10 sm:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
           <Reveal className="text-center sm:text-left" from="left">
-            <img
-              src={site.logo}
-              alt={site.logoAlt}
-              className="h-16 sm:h-20 lg:h-24 w-auto mb-4 sm:mb-5 mx-auto sm:mx-0"
-            />
             <p className="font-garamond font-medium text-[28px] sm:text-[32px] leading-none text-brand-red mb-4 sm:mb-5">
               {site.brand}
             </p>

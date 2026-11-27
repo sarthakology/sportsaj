@@ -45,7 +45,7 @@ function organizationSchema() {
     name: site.legalName,
     alternateName: site.brand,
     url: SITE_URL,
-    logo: absoluteUrl(site.logo),
+    ...(site.logo ? { logo: absoluteUrl(site.logo) } : {}),
     email: contact.email,
     address: {
       '@type': 'PostalAddress',
@@ -81,7 +81,7 @@ export function sportsEventSchema(event) {
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     url: `${SITE_URL}${event.path}`,
-    image: absoluteUrl(event.logo),
+    image: absoluteUrl(event.logo || site.ogImage),
     location: {
       '@type': 'Place',
       name: event.venueName || event.venue,
@@ -160,7 +160,7 @@ export default function SEO({
         name: site.legalName,
         logo: {
           '@type': 'ImageObject',
-          url: absoluteUrl(site.logo),
+          url: absoluteUrl(site.logo || site.ogImage),
         },
       },
       mainEntityOfPage: canonical,
